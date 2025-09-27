@@ -1,0 +1,17 @@
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../core/service/auth.service';
+
+@Component({
+  selector: 'app-dashboard',
+  imports: [],
+  templateUrl: './dashboard.component.html',
+  styleUrl: './dashboard.component.scss'
+})
+export class DashboardComponent {
+  email: string | null = localStorage.getItem('email');
+  authService = inject(AuthService);
+
+  signOut() {
+    this.authService.signOut();
+  }
+}

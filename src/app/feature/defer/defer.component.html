@@ -1,0 +1,50 @@
+<h3>Soy el componente contenedor</h3>
+
+@defer (on hover) {
+  <app-particula-x></app-particula-x>
+} @placeholder {
+  <div style="border: 2px dashed blue; padding: 20px; text-align: center;">
+    <p>Hover to load Particula X component</p>
+  </div>
+} @loading {
+  <div style="border: 2px dashed orange; padding: 20px; text-align: center;">
+    <p>Loading Particula X component...</p>
+  </div>
+} @error {
+  <div style="border: 2px dashed red; padding: 20px; text-align: center;">
+    <p>Error loading Particula X component. Please try again later.</p>
+  </div>
+}
+
+@defer (on interaction) {
+  <app-particula-y></app-particula-y>
+} @placeholder {
+  <div style="border: 2px dashed green; padding: 20px; text-align: center;">
+    <p>Click to load Particula Y component</p>
+    <button (click)="loadParticulaY = true">Load Particula Y</button>
+  </div>
+} @loading {
+  <div style="border: 2px dashed orange; padding: 20px; text-align: center;">
+    <p>Loading Particula Y component...</p>
+  </div>
+} @error {
+  <div style="border: 2px dashed red; padding: 20px; text-align: center;">
+    <p>Error loading Particula Y component. Please try again later.</p>
+  </div>
+}
+
+@defer (on timer(3000ms)) {
+  <app-particula-z></app-particula-z>
+} @placeholder {
+  <div style="border: 2px dashed purple; padding: 20px; text-align: center;">
+    <p>Particula Z will load after 3 seconds</p>
+  </div>
+} @loading {
+  <div style="border: 2px dashed orange; padding: 20px; text-align: center;">
+    <p>Loading Particula Z component...</p>
+  </div>
+} @error {
+  <div style="border: 2px dashed red; padding: 20px; text-align: center;">
+    <p>Error loading Particula Z component. Please try again later.</p>
+  </div>
+}

@@ -1,0 +1,39 @@
+<h3>Productos de mi tienda</h3>
+
+<app-product-search (queryData)="onSearch($event)"></app-product-search>
+
+<!-- @if (products$ | async; as products) {
+    <h2>Product List</h2>
+    <section class="product-conatiner">
+      @for (item of products; track $index) {
+        <article>
+          <strong>Titulo: </strong>{{ item.title }} <br>
+          <strong>Descripcion: </strong>{{ item.description }} <br>
+          <a routerLink="/productos/item/{{ item.id }}">Ver detalle</a>
+        </article>
+      }
+  </section>
+} -->
+
+<section>
+  @if (resource.isLoading()) {
+    <p>Loading...</p>
+  } @else if (resource.error()) {
+    <p>Error : {{ resource.error() }}</p>
+  } @else {
+    <section class="product-conatiner">
+      @for (item of resource.value(); track $index) {
+        <article>
+          <strong>Titulo: </strong>{{ item.title }} <br>
+          <strong>Descripcion: </strong>{{ item.description }} <br>
+          <a routerLink="/productos/item/{{ item.id }}">Ver detalle</a>
+        </article>
+      }
+  </section>
+  }
+</section>
+
+
+<app-error-message
+  *ngIf="errorMessage"
+  [error]="errorMessage"></app-error-message>

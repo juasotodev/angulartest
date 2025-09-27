@@ -1,0 +1,9 @@
+<h3>Soy el producto con item {{ id() }}</h3>
+
+@if (product$ | async; as product) {
+  <p>Titulo: {{ product.title }}</p>
+  <p>Descripcion: {{ product.description }}</p>
+  <p>Precio: {{ product.price }}</p>
+} @else {
+  <p>Producto no encontrado</p>
+}

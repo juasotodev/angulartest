@@ -1,0 +1,8 @@
+<form [formGroup]="form" class="form">
+  <h4>Formulario de úsqueda</h4>
+  <mat-form-field>
+    <mat-label>Descripción</mat-label>
+    <input matInput formControlName="descripcion" />
+  </mat-form-field>
+  <button mat-raised-button color="primary" (click)="onSearch()">Buscar</button>
+</form>

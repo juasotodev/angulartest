@@ -1,0 +1,14 @@
+<hr>
+<h3>CICLO DE VIDA</h3>
+<div id="buttons">
+  <button (click)="onToggleVisibility()">
+    Togle Lifecycle Component Visibility
+  </button>
+  <button (click)="onChangeInputText()">
+    Change Lifecycle Component Text
+  </button>
+</div>
+
+@if (lifecyclecomponentIsVisible) {
+  <app-lifecycle [text]="lifecycleInputText"></app-lifecycle>
+}

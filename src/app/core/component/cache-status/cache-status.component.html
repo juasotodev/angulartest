@@ -1,0 +1,45 @@
+<div class="cache-status-container">
+  <div class="status-indicators">
+    <!-- Indicador de conectividad -->
+    <div class="connectivity-status" [class.online]="(isOnline$ | async)" [class.offline]="!(isOnline$ | async)">
+      <mat-icon [matBadge]="(isOnline$ | async) ? '' : '!'" matBadgeColor="warn">
+        {{ (isOnline$ | async) ? 'wifi' : 'wifi_off' }}
+      </mat-icon>
+      <span>{{ (isOnline$ | async) ? 'En línea' : 'Sin conexión' }}</span>
+    </div>
+
+    <!-- Indicador de cache -->
+    <div class="cache-status" 
+         [class.has-update]="(cacheStatus$ | async)?.hasUpdate"
+         [class.updating]="(cacheStatus$ | async)?.isUpdating">
+      <mat-icon [matBadge]="(cacheStatus$ | async)?.hasUpdate ? '1' : ''" matBadgeColor="primary">
+        {{ (cacheStatus$ | async)?.isUpdating ? 'cached' : 'storage' }}
+      </mat-icon>
+      <span>
+        {{ (cacheStatus$ | async)?.isUpdating ? 'Actualizando...' : 'Cache activo' }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Botones de acción -->
+  <div class="action-buttons">
+    <button mat-icon-button 
+            (click)="onForceUpdate()" 
+            [disabled]="!(cacheStatus$ | async)?.hasUpdate"
+            matTooltip="Forzar actualización">
+      <mat-icon>system_update</mat-icon>
+    </button>
+
+    <button mat-icon-button 
+            (click)="onClearCache()" 
+            matTooltip="Limpiar cache">
+      <mat-icon>clear_all</mat-icon>
+    </button>
+
+    <button mat-icon-button 
+            (click)="showCacheInfo()" 
+            matTooltip="Información del cache">
+      <mat-icon>info</mat-icon>
+    </button>
+  </div>
+</div>
